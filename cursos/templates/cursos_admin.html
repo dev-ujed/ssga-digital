@@ -1,220 +1,425 @@
+
 {% extends "layouts/main.html" %}
 {% load static %}
+
 {% block content %}
 
 <style>
-   body {
-     background-image: url("{% static 'images/bg_4.jpg' %}");
-     background-size: cover;
-     background-position: center;
-     background-repeat: no-repeat;
-     background-attachment: fixed;
-     min-height: 100vh;
-     margin: 0;
-   }
-
-   /* Overlay oscuro para mejorar legibilidad */
-   body::before {
-        content: "";
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(0,0,0,0.4);
-        z-index: -1;
-   }
-
-    /* Contenedor principal */
-    .main-container {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
-    
-    /* Estilos de la tarjeta principal */
-    .card-custom {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        overflow: hidden;
-        margin-bottom: 30px;
-    }
-    
-    /* Encabezado de la tarjeta */
-    .card-header-custom {
-        background: linear-gradient(135deg, #212529 0%, #343a40 100%);
-        color: white;
-        padding: 20px 30px;
-    }
-    
-    .card-header-custom h2 {
-        color: #ffffff;
-        font-weight: 600;
-        letter-spacing: 0.5px;
+    body {
+        background: #f1f3f5 !important;
+        min-height: 100vh;
         margin: 0;
     }
 
-    /* Badges de estado */
-    .status-badge {
-        padding: 6px 12px;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-  
-    .badge-active {
-        background-color: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-    }
-  
-    .badge-inactive {
-        background-color: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
+    body::before {
+        display: none !important;
     }
 
-    /* Estilos mejorados para la tabla */
-    .table-container {
-        padding: 20px 30px;
+    .main-container {
+        max-width: 1500px;
+        width: 96%;
+        margin: 40px auto;
+        padding: 0 15px;
     }
 
-    .table-custom {
-        margin-bottom: 0;
-        vertical-align: middle;
+    /* Encabezado */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
     }
 
-    .table-custom thead th {
-        background-color: #f8f9fa;
-        color: #495057;
-        font-weight: 600;
-        text-transform: uppercase;
-        font-size: 0.85rem;
-        letter-spacing: 0.5px;
-        border-bottom: 2px solid #dee2e6;
-        padding: 15px;
-    }
-
-    .table-custom tbody td {
-        padding: 15px;
+    .page-title {
         color: #212529;
-        border-bottom: 1px solid #e9ecef;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin: 0;
     }
 
-    .table-custom tbody tr:hover {
-        background-color: #f8f9fa;
+    .page-subtitle {
+        color: #6c757d;
+        font-size: 0.95rem;
+        margin-top: 5px;
+        margin-bottom: 0;
     }
 
-    /* Botones de acción en la tabla */
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Botones */
+    .header-actions .btn {
+        padding: 9px 16px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-radius: 7px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-new-course {
+        background: #6c757d;
+        color: #ffffff;
+        border: 1px solid #6c757d;
+    }
+
+    .btn-new-course:hover {
+        background: #5c636a;
+        border-color: #565e64;
+        color: #ffffff;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 7px;
+    }
+
+    /* Tarjeta principal */
+    .table-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .table-card-body {
+        padding: 22px;
+    }
+
+    /* Tabla */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-cursos {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
+    }
+
+    .table-cursos thead th {
+        background: #f8f9fa;
+        color: #495057;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px 16px;
+        border-bottom: 1px solid #dee2e6;
+        white-space: nowrap;
+    }
+
+    .table-cursos tbody td {
+        padding: 15px 16px;
+        color: #495057;
+        font-size: 0.9rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #edf0f2;
+    }
+
+    .table-cursos tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-cursos tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .course-folio {
+        color: #6c757d;
+        font-weight: 600;
+    }
+
+    .course-name {
+        color: #212529;
+        font-weight: 600;
+    }
+
+    /* Badges */
+    .status-badge {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .badge-active {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .badge-inactive {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    /* Botones de acciones */
     .action-buttons {
         display: flex;
-        gap: 8px;
         align-items: center;
+        gap: 7px;
+    }
+
+    .btn-action {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
+        border: 1px solid #dee2e6;
+        background: #ffffff;
+        color: #495057;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+    .btn-action:hover {
+        background: #e9ecef;
+        color: #212529;
+    }
+
+    .btn-action.btn-delete {
+        color: #dc3545;
+    }
+
+    .btn-action.btn-delete:hover {
+        background: #f8d7da;
+        border-color: #f5c2c7;
+    }
+
+    /* Estado vacío */
+    .empty-state {
+        padding: 45px 20px !important;
+        text-align: center;
+        color: #6c757d !important;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        color: #adb5bd;
+    }
+
+    @media (max-width: 768px) {
+        .main-container {
+            width: 100%;
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .page-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .header-actions {
+            width: 100%;
+        }
+
+        .header-actions .btn {
+            flex: 1;
+        }
+
+        .table-card-body {
+            padding: 12px;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+        }
     }
 </style>
 
 <div class="main-container">
-    <div class="card-custom">
-        <div class="card-header-custom d-flex flex-column flex-md-row justify-content-between align-items-center">
-            <h2 class="mb-3 mb-md-0"><i class="bi bi-journal-bookmark-fill me-2"></i> Gestión de Cursos</h2>
-            <div class="d-flex flex-wrap gap-2 justify-content-center">
-                <a class="btn btn-light btn-sm fw-bold" href="{% url 'crear_curso' %}">
-                    <i class="bi bi-plus-lg text-success"></i> Nuevo Curso
-                </a>
-                <a class="btn btn-outline-light btn-sm" href="{% url 'maestros' %}">
-                    <i class="bi bi-people-fill"></i> Ponentes
-                </a>
-                <a class="btn btn-outline-light btn-sm" href="{% url 'periodos' %}">
-                    <i class="bi bi-calendar-range"></i> Periodos
-                </a>
-            </div>
+    <br>
+    <!-- Encabezado -->
+    <div class="page-header">
+
+        <div>
+            <h2 class="page-title">
+                <i class="bi bi-journals"></i>
+                Gestión de cursos
+            </h2>
+
+            <p class="page-subtitle">
+                Administración y seguimiento de los cursos registrados en la plataforma.
+            </p>
         </div>
 
-        <div class="table-container table-responsive">
-            <table class="table table-custom table-hover">
-                <thead>
-                    <tr>
-                        <th>Folio</th>
-                        <th>Nombre del Curso</th>
-                        <th>Cupo</th>
-                        <th>Estatus</th>
-                        <th class="text-center">Inscritos</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {% for curso in cursos %}
-                    <tr id="curso-{{ curso.id }}">
-                        <td class="fw-bold text-muted">{{ curso.folio|default:"-" }}</td>
-                        <td class="fw-bold">{{ curso.nombre }}</td>
-                        <td>{{ curso.cupos_disponibles }} <span class="text-muted small">de {{ curso.cupo }}</span></td>
-                        <td>
-                            {% if curso.status %}
-                                <span class="status-badge badge-active">Activo</span>
-                            {% else %}
-                                <span class="status-badge badge-inactive">Inactivo</span>
-                            {% endif %}
-                        </td>
-                        <td class="text-center">
-                            <a href="{% url 'usuarios-curso' curso.id %}" class="btn btn-outline-primary btn-sm" title="Ver alumnos inscritos">
-                                <i class="bi bi-people-fill"></i>
-                            </a>
-                        </td>
-                        <td>
-                            <form method="POST" action="{% url 'eliminar_curso' curso.pk %}" id="form-eliminar-{{ curso.pk }}" class="action-buttons">
-                                {% csrf_token %}
-                                <a href="{% url 'editar_curso' curso.id %}" class="btn btn-outline-secondary btn-sm" title="Editar curso">
-                                    <i class="bi bi-pencil-fill"></i>
-                                </a>                    
-                                <button 
-                                    type="button"
-                                    class="btn btn-outline-danger btn-sm"
-                                    data-nombre="{{ curso.nombre|escapejs }}"
-                                    data-pk="{{ curso.pk }}"
-                                    onclick="confirmarEliminacion(this.dataset.nombre, this.dataset.pk)"
-                                    title="Eliminar curso">
-                                    <i class="bi bi-trash-fill"></i>
-                                </button>
-                            </form>              
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-5">
-                            <i class="bi bi-journal-x fs-1 d-block mb-3"></i>
-                            No hay cursos registrados en el sistema.
-                        </td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+        <div class="header-actions">
+
+            <a class="btn btn-new-course" href="{% url 'crear_curso' %}">
+                <i class="bi bi-plus-lg me-1"></i>
+                Nuevo
+            </a>
+
+            <a class="btn btn-outline-secondary" href="{% url 'maestros' %}">
+                <i class="bi bi-person-video3 me-1"></i>
+                Ponentes
+            </a>
+
+            <a class="btn btn-outline-secondary" href="{% url 'periodos' %}">
+                <i class="bi bi-calendar3 me-1"></i>
+                Periodos
+            </a>
+
         </div>
+
     </div>
+
+    <!-- Tabla -->
+    <div class="table-card">
+
+        <div class="table-card-body">
+
+            <div class="table-responsive">
+
+                <table class="table-cursos">
+
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Nombre del curso</th>
+                            <th class="text-center">Cupo</th>
+                            <th class="text-center">Estatus</th>
+                            <th class="text-center">Inscritos</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for curso in cursos %}
+
+                        <tr>
+
+                            <td>
+                                <span class="course-folio">
+                                    {{ curso.folio|default:"-" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="course-name">
+                                    {{ curso.nombre|upper }}
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                {{ curso.cupo }}
+                            </td>
+
+                            <td class="text-center">
+
+                                {% if curso.status %}
+                                    <span class="status-badge badge-active">
+                                        Activo
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge badge-inactive">
+                                        Inactivo
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td class="text-center">
+                                <a href="{% url 'usuarios-curso' curso.id %}"
+                                   class="btn-action btn btn-primary fw-semibold text-secondary">
+                                    <i class="bi bi-people-fill"></i>
+                                </a>
+                            </td>
+
+                            <td>
+
+                                <div class="action-buttons justify-content-center">
+
+                                    <a href="{% url 'editar_curso' curso.id %}"
+                                       class="btn-action"
+                                       title="Editar curso">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <button type="button"
+                                            class="btn-action btn-delete"
+                                            title="Eliminar curso"
+                                            onclick="confirmarEliminacion('{{ curso.nombre|escapejs }}', '{{ curso.pk }}')">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+
+                                    <form id="form-eliminar-{{ curso.pk }}"
+                                          action="{% url 'eliminar_curso' curso.pk %}"
+                                          method="POST"
+                                          style="display: none;">
+
+                                        {% csrf_token %}
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="bi bi-journal-x"></i>
+                                No hay cursos registrados.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
-{% include 'layouts/footer.html' %}
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+<!-- SweetAlert -->
 <script>
     function confirmarEliminacion(nombreCurso, pk) {
+
         Swal.fire({
             title: '¿Eliminar curso?',
-            html: `Estás a punto de eliminar el curso:<br><b class="text-danger">"${nombreCurso}"</b>.<br>Esta acción no se puede deshacer.`,
+            html: `Estás a punto de eliminar el curso:<br>
+                   <b class="text-danger">"${nombreCurso}"</b>.<br>
+                   Esta acción no se puede deshacer.`,
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#dc3545',
             cancelButtonColor: '#6c757d',
             confirmButtonText: 'Sí, eliminar',
             cancelButtonText: 'Cancelar',
-            reverseButtons: true // Mantiene consistencia con tus otros modales
+            reverseButtons: true
         }).then((result) => {
+
             if (result.isConfirmed) {
                 document.getElementById(`form-eliminar-${pk}`).submit();
             }
+
         });
+
     }
 </script>
 

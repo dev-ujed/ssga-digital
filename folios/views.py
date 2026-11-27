@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.urls import reverse_lazy
 from django.db.models import Q  # Para búsquedas más complejas
 from django.contrib.auth.decorators import login_required
+from django.db.models.functions import Upper
 
 @login_required
 def subirExcel(request):
@@ -19,7 +20,7 @@ def subirExcel(request):
                 excel_file.save()  # Esto disparará la señal post_save
 
                 messages.success(request, "Archivo subido y procesado correctamente.")
-                return redirect('subir')
+                return redirect('participantes')
 
             except ValueError as e:  # Captura el error de columnas faltantes
                 messages.error(request, str(e))
@@ -39,20 +40,28 @@ def subirExcel(request):
 
 
 class ParticipantesListView(ListView):
-    model = Producto 
+    model = Producto
     context_object_name = 'participantes'
     template_name = 'participantes.html'
+    ordering = ['-id']
 
     def get_queryset(self):
-        query = self.request.GET.get('q')  # 'q' es el nombre del parámetro de búsqueda
+        query = self.request.GET.get('q', '').strip()
+
+        queryset = super().get_queryset()
+
         if query:
-            # Filtra los resultados (ajusta los campos según tu modelo)
-            return Producto.objects.filter(
-                Q(actividad__icontains=query) | 
-                Q(folio__icontains=query) |  
-                Q(nombre__icontains=query) 
+            queryset = queryset.filter(
+                Q(actividad__icontains=query) |
+                Q(folio__icontains=query) |
+                Q(nombre__icontains=query)
             )
-        return super().get_queryset()
+
+        return queryset.annotate(
+            nombre_mayusculas=Upper('nombre'),
+            figura_mayusculas=Upper('figura'),
+            actividad_mayusculas=Upper('actividad')
+        )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

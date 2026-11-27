@@ -20,33 +20,34 @@ from django.http import Http404
 from django.contrib import messages
 from django.shortcuts import redirect
 from django.db import IntegrityError
-
-
+from django.views.generic import TemplateView
 
 # Create your views here.
-class LoginView(FormView):
-    template_name = 'login.html'  # Ruta al archivo de plantilla
-    form_class = BootstrapAuthenticationForm
-    success_url = reverse_lazy('eventos')  # Redirigir después de iniciar sesión
 
-    def dispatch(self, request, *args, **kwargs):
-        """Cierra la sesión antes de procesar cualquier solicitud a esta vista"""
-        logout(request)  # Cierra cualquier sesión activa
-        return super().dispatch(request, *args, **kwargs)
+class LoginView(FormView):
+    template_name = 'login.html'
+    form_class = BootstrapAuthenticationForm
+    success_url = reverse_lazy('eventos')
 
     def form_valid(self, form):
-        """Inicia sesión al validar el formulario"""
-        user = form.get_user()  # Obtiene el usuario autenticado
-        login(self.request, user)  # Inicia la sesión del usuario
+        user = form.get_user()
+        login(self.request, user)
+
+        # Staff y superusuarios van a la página de bienvenida
+        if user.is_staff or user.is_superuser:
+            return redirect('bienvenida')
+
+        # Usuarios normales van a eventos
         return redirect(self.get_success_url())
-    
+
     def form_invalid(self, form):
-        """Maneja el caso en que el formulario no es válido (credenciales incorrectas)"""
-        messages.error(self.request, "Usuario o contraseña incorrectos.")  # Envía un mensaje de error
-        return super().form_invalid(form)  # Vuelve a mostrar el formulario con errores
+        messages.error(
+            self.request,
+            "Usuario o contraseña incorrectos."
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self):
-        """Redirigir después del login, con soporte para ?next="" en la URL"""
         return self.request.GET.get('next', self.success_url)
 
 
@@ -58,6 +59,9 @@ class LogoutView(View):
         # Redirige a la página de inicio u otra página después de cerrar la sesión
         return redirect(reverse('login'))
 
+# Vista de bienvenida
+class BienvenidaView(TemplateView):
+    template_name = 'bienvenida.html'
 
 def user_register(request):
     if request.method == 'GET':

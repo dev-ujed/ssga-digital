@@ -33,7 +33,7 @@ class BuscarFolioForm(forms.Form):
     folio = forms.CharField(
         label='Ingrese el folio a buscar',
         max_length=15,
-        widget=forms.TextInput(attrs={'placeholder': 'Ej: UJED2025'})
+        widget=forms.TextInput(attrs={'placeholder': 'Ej: 0 V000_2026'})
     )
 
     # def clean_folio(self):

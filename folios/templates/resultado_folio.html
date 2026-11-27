@@ -1,93 +1,613 @@
-<!-- resultados_busqueda.html -->
+
 {% extends 'layouts/main.html' %}
 {% load static %}
 {% block content %}
 
 <style>
+    :root {
+        --azul-institucional: #17365d;
+        --azul-oscuro: #102943;
+        --dorado: #b89a52;
+        --dorado-claro: #e5d6ad;
+        --texto: #343a40;
+        --gris: #6c757d;
+        --fondo: #f1f3f5;
+    }
+
     body {
-        background-image: url("{% static 'images/bg_4.jpg' %}");
-        background-size: cover;  /* Ajusta la imagen al tamaño de la pantalla */
-                background-position: center; /* Centra la imagen */
-                background-repeat: no-repeat; /* No repetir la imagen */
-                background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
-                min-height: 100vh; /* Asegura que cubra toda la pantalla */
-                margin: 0; /* Elimina márgenes */
+        background: var(--fondo);
+        min-height: 100vh;
+        margin: 0;
     }
 
-    .autoridades{
-        color: #212529;
-    }
-    .btn {
-        background-color: #333;
-        color: #fff;
-        padding: 10px 20px;
-        border: none;
-        cursor: pointer;
-        transition: background-color 0.5s ease; /* Para un efecto suave */
+    .verification-container {
+        padding: 55px 15px 35px;
     }
 
-    .btn:hover {
-        background-color: #ba0000; /* Nuevo color cuando el mouse esté encima */
-        color: #fff; /* Opcional: cambiar el color del texto */
+    /* Documento del certificado */
+    .certificate {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #d6d6d6;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .10);
     }
 
-    .folio {
-        color: #efb810; /* Cambia el color a tu preferencia */
+    .certificate-inner {
+        position: relative;
+        border: 3px double var(--dorado);
+        padding: 35px 45px;
+        min-height: 650px;
+    }
+
+    /* Encabezado */
+    .certificate-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--dorado-claro);
+        text-align: center;
+    }
+
+    .institution-logo {
+        width: 125px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .institution-name {
+        color: var(--azul-institucional);
+        font-family: Georgia, serif;
+        font-size: 23px;
         font-weight: bold;
+        letter-spacing: .5px;
+        margin-bottom: 5px;
     }
 
-    .lg{
-        width: 120px;
+    .institution-subtitle {
+        color: var(--gris);
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
     }
 
+    /* Título */
+    .certificate-title {
+        text-align: center;
+        margin: 35px 0 25px;
+    }
+
+    .certificate-title .eyebrow {
+        color: var(--dorado);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .certificate-title h2 {
+        color: var(--azul-oscuro);
+        font-family: Georgia, serif;
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin: 10px 0;
+    }
+
+    .title-line {
+        width: 100px;
+        height: 3px;
+        background: var(--dorado);
+        margin: 15px auto 0;
+    }
+
+    /* Folio y estado */
+    .verification-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: #f7f8fa;
+        border-left: 4px solid var(--dorado);
+        padding: 15px 20px;
+        margin-bottom: 30px;
+    }
+
+    .folio-label {
+        color: var(--gris);
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+
+    .folio-number {
+        color: var(--azul-institucional);
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .verification-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #246b45;
+        background: #eaf5ee;
+        border: 1px solid #c9e5d2;
+        border-radius: 30px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* Contenido */
+    .certificate-intro {
+        color: var(--texto);
+        font-family: Georgia, serif;
+        font-size: 16px;
+        line-height: 1.8;
+        text-align: center;
+        margin: 25px 10px;
+    }
+
+    .participant-name {
+        color: var(--azul-institucional);
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+        margin: 20px 0 25px;
+        overflow-wrap: anywhere;
+    }
+
+    .data-section {
+        margin-top: 30px;
+    }
+
+    .data-section-title {
+        color: var(--azul-institucional);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #e2e5e9;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .data-item {
+        margin-bottom: 22px;
+    }
+
+    .data-label {
+        display: block;
+        color: var(--gris);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .data-value {
+        display: block;
+        color: var(--texto);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Autoridades */
+    .authorities-section {
+        margin-top: 35px;
+        padding-top: 20px;
+        border-top: 1px solid var(--dorado-claro);
+    }
+
+    .authorities-title {
+        color: var(--azul-institucional);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .authority-item {
+        color: var(--texto);
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .authority-icon {
+        display: block;
+        color: var(--dorado);
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    /* Pie del certificado */
+    .certificate-footer {
+        margin-top: 35px;
+        padding-top: 15px;
+        border-top: 1px solid #e2e5e9;
+        text-align: center;
+    }
+
+    .certificate-footer p {
+        color: var(--gris);
+        font-size: 11px;
+        margin: 4px 0;
+    }
+
+    .certificate-footer strong {
+        color: var(--azul-institucional);
+    }
+
+    /* Acciones */
+    .actions-container {
+        max-width: 1000px;
+        margin: 25px auto 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-return,
+    .btn-print {
+        padding: 10px 18px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .2s ease;
+    }
+
+    .btn-return {
+        color: #fff;
+        background: #343a40;
+        border: 1px solid #343a40;
+    }
+
+    .btn-return:hover {
+        color: #fff;
+        background: var(--azul-institucional);
+    }
+
+    .btn-print {
+        color: #fff;
+        background: var(--azul-institucional);
+        border: 1px solid var(--azul-institucional);
+    }
+
+    .btn-print:hover {
+        color: #fff;
+        background: var(--azul-oscuro);
+    }
+
+    .not-found {
+        max-width: 700px;
+        margin: 30px auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .verification-container {
+            padding: 25px 10px;
+        }
+
+        .certificate-inner {
+            padding: 25px 18px;
+        }
+
+        .certificate-header {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .institution-logo {
+            width: 100px;
+        }
+
+        .institution-name {
+            font-size: 19px;
+        }
+
+        .certificate-title h2 {
+            font-size: 25px;
+        }
+
+        .participant-name {
+            font-size: 21px;
+        }
+
+        .verification-info {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .actions-container {
+            padding: 0 10px;
+        }
+    }
+
+    /* Impresión */
+    @media print {
+        @page {
+            size: letter;
+            margin: 12mm;
+        }
+
+        body {
+            background: #fff !important;
+        }
+
+        .verification-container {
+            padding: 0;
+        }
+
+        .certificate {
+            max-width: none;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .certificate-inner {
+            min-height: auto;
+            padding: 25px;
+            border: 3px double var(--dorado);
+        }
+
+        .actions-container,
+        footer,
+        .no-print {
+            display: none !important;
+        }
+
+        .certificate,
+        .certificate-inner {
+            break-inside: avoid;
+        }
+
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
 </style>
 
-<div class="container mt-4" style="background-color: #212529; color: #fff;">
-    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
-        <div class="mb-3 mb-md-0">
-            <img src="{% static 'images/Identidad.png' %}" alt="" class="img-fluid" style="max-width: 140px; margin: 8px;">
-        </div>
-        <div class="text-center text-md-start">
-            <h2>Universidad Juárez del Estado de Durango</h2>
-            <h3>Autenticidad de certificado: <span class="folio">{{ folio_buscado }}</span></h3>
-        </div>
-    </div>
-</div>
+<div class="verification-container">
 
-
-<div class="container d-flex justify-content-center" style="margin-top: 50px;">    
     {% if productos %}
+
         {% for i in productos %}
-        <div class="card mb-3 text-center" style="max-width: 900px;">
-            <h4 class="card-header text-center">
-                CERTIFICADO
-            </h4>
-            <div class="card-body">
-                <p>Nombre: <span class="folio"> {{ i.nombre }}</span> </p>
-                <p>Figura de Participación:<span class="folio"> {{ i.figura }}</span> </p>
-                <p>Actividad de Formación:<span class="folio"> {{ i.actividad }}</span> </p>
-                <p>Periodo:<span class="folio"> {{ i.periodo }}</span></p>
-            </div>
-            <div class="card-footer text-end">
-                <p>Nombre de autoridades que firman la constancia: </p>
-                <p class="autoridades"><i class="bi bi-person-check-fill"></i> {{ i.autoridad_uno }}</p>
-                <p class="autoridades"><i class="bi bi-person-check-fill"></i> {{ i.autoridad_dos }}</p>
-                <p class="autoridades"><i class="bi bi-person-check-fill"></i> {{ i.autoridad_tres }}</p>
-            </div>
-            <div class="card-footer text-start">
-                <p>FOLIO<span class="folio"> {{ folio_buscado }}</span></p>
+
+        <div class="certificate">
+            <div class="certificate-inner">
+
+                <!-- Encabezado institucional -->
+                <header class="certificate-header">
+
+                    <img
+                        src="{% static 'images/Logo.png' %}"
+                        alt="Identidad institucional"
+                        class="institution-logo"
+                    >
+
+                    <div>
+                        <h1 class="institution-name">
+                            Universidad Juárez del Estado de Durango
+                        </h1>
+                    </div>
+
+                </header>
+
+                <!-- Título -->
+                <section class="certificate-title">
+
+                    <span class="eyebrow">
+                        Consulta institucional
+                    </span>
+
+                    <h2>CONSTANCIA DE AUTENTICIDAD</h2>
+
+                    <div class="title-line"></div>
+
+                </section>
+
+                <!-- Información de verificación -->
+                <div class="verification-info">
+
+                    <div>
+                        <div class="folio-label">
+                            Folio de identificación
+                        </div>
+
+                        <div class="folio-number">
+                            {{ folio_buscado }}
+                        </div>
+                    </div>
+
+                    <div class="verification-status">
+                        <i class="bi bi-patch-check-fill"></i>
+                        Registro localizado
+                    </div>
+
+                </div>
+
+                <!-- Texto principal -->
+                <p class="certificate-intro">
+                    La información institucional correspondiente al folio
+                    consultado identifica a:
+                </p>
+
+                <!-- Nombre del participante -->
+                <h3 class="participant-name">
+                    {{ i.nombre }}
+                </h3>
+
+                <!-- Información del registro -->
+                <section class="data-section">
+
+                    <h4 class="data-section-title">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Datos del registro
+                    </h4>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="data-item">
+                                <span class="data-label">
+                                    Figura de participación
+                                </span>
+
+                                <span class="data-value">
+                                    {{ i.figura|default:"No especificada" }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="data-item">
+                                <span class="data-label">
+                                    Periodo
+                                </span>
+
+                                <span class="data-value">
+                                    {{ i.periodo|default:"No especificado" }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="data-item">
+                                <span class="data-label">
+                                    Actividad de formación
+                                </span>
+
+                                <span class="data-value">
+                                    {{ i.actividad|default:"No especificada" }}
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Autoridades -->
+                <section class="authorities-section">
+
+                    <h4 class="authorities-title">
+                        Autoridades que suscriben la constancia
+                    </h4>
+
+                    <div class="row justify-content-center">
+
+                        {% if i.autoridad_uno and i.autoridad_uno|lower != 'nan' %}
+                        <div class="col-md-4">
+                            <div class="authority-item">
+                                <i class="bi bi-person-badge authority-icon"></i>
+                                {{ i.autoridad_uno }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if i.autoridad_dos and i.autoridad_dos|lower != 'nan' %}
+                        <div class="col-md-4">
+                            <div class="authority-item">
+                                <i class="bi bi-person-badge authority-icon"></i>
+                                {{ i.autoridad_dos }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if i.autoridad_tres and i.autoridad_tres|lower != 'nan' %}
+                        <div class="col-md-4">
+                            <div class="authority-item">
+                                <i class="bi bi-person-badge authority-icon"></i>
+                                {{ i.autoridad_tres }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+                <!-- Pie -->
+                <footer class="certificate-footer">
+                    <img
+                        src="{% static 'images/Identidad.png' %}"
+                        alt="Identidad institucional"
+                        class="institution-logo"
+                    >
+
+                    <p>
+                        <strong>Universidad Juárez del Estado de Durango</strong>
+                    </p>
+
+                    <p>
+                        Documento de consulta generado a partir del registro
+                        institucional asociado al folio indicado.
+                    </p>
+
+                </footer>
+
             </div>
         </div>
+
         {% endfor %}
-    {% else %}
-        <div class="alert alert-warning">
-            No se encontraron registros para el folio {{ folio_buscado }}
+
+        <!-- Botones -->
+        <div class="actions-container no-print">
+
+            <a href="{% url 'buscar_folio' %}" class="btn-return">
+                <i class="bi bi-arrow-left me-2"></i>
+                Nueva búsqueda
+            </a>
+
         </div>
+
+    {% else %}
+
+        <div class="alert alert-warning not-found text-center shadow-sm">
+            <i class="bi bi-exclamation-triangle-fill fs-3 d-block mb-2"></i>
+
+            <h5 class="fw-bold">No se encontró el registro</h5>
+
+            <p class="mb-3">
+                No existen registros asociados al folio
+                <strong>{{ folio_buscado }}</strong>.
+            </p>
+
+            <a href="{% url 'buscar_folio' %}" class="btn btn-dark">
+                <i class="bi bi-search me-2"></i>
+                Realizar nueva búsqueda
+            </a>
+        </div>
+
     {% endif %}
-    <br>
-</div>
-<div class="container">
-    <a href="{% url 'buscar_folio' %}" class="btn btn-secondary">Nueva Búsqueda</a>
+
 </div>
 
 {% include 'layouts/footer.html' %}

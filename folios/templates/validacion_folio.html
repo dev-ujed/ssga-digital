@@ -1,55 +1,250 @@
+
 {% extends 'layouts/main.html' %}
 {% load static %}
 {% block content %}
 
 <style>
+    /* Background original */
     body {
-      background-image: url("{% static 'images/school.png' %}");
-      background-size: cover;  /* Ajusta la imagen al tamaño de la pantalla */
-              background-position: center; /* Centra la imagen */
-              background-repeat: no-repeat; /* No repetir la imagen */
-              background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
-              min-height: 100vh; /* Asegura que cubra toda la pantalla */
-              margin: 0; /* Elimina márgenes */
-          }
-    .container {
-        margin-top: 90px;
+        background-image: url("{% static 'images/bg_4.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+        margin: 0;
     }
 
-    .btn {
-        background-color: #ba0000;
-        color: #fff;
-        padding: 10px 20px;
+    /* Overlay oscuro */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: -1;
+    }
+
+    .form-container {
+        padding: 65px 15px;
+    }
+
+    /* Tarjeta principal */
+    .search-card {
+        max-width: 750px;
+        margin: 0 auto;
+        background: #fff;
         border: none;
-        cursor: pointer;
-        transition: background-color 0.5s ease; /* Para un efecto suave */
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
     }
 
-    .btn:hover {
-        background-color: #333; /* Nuevo color cuando el mouse esté encima */
-        color: #fff; /* Opcional: cambiar el color del texto */
-}
-    
+    /* Encabezado institucional */
+    .search-header {
+        background: #212529;
+        color: #fff;
+        padding: 30px 25px;
+        text-align: center;
+    }
+
+    .search-header img {
+        width: 105px;
+        height: auto;
+        object-fit: contain;
+        margin-bottom: 15px;
+    }
+
+    .search-header h4 {
+        font-weight: 600;
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+    .search-header p {
+        margin: 8px 0 0;
+        color: #dee2e6;
+        font-size: 0.9rem;
+    }
+
+    /* Cuerpo */
+    .search-body {
+        padding: 35px;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 10px;
+    }
+
+    .section-description {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+    }
+
+    /* Campos del formulario */
+    .search-body p {
+        margin-bottom: 20px;
+    }
+
+    .search-body label {
+        display: block;
+        font-weight: 500;
+        color: #343a40;
+        margin-bottom: 8px;
+    }
+
+    .search-body input,
+    .search-body select,
+    .search-body textarea {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-body input:focus,
+    .search-body select:focus,
+    .search-body textarea:focus {
+        border-color: #495057;
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.12);
+    }
+
+    /* Botones */
+    .search-footer {
+        padding: 20px 35px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .btn-search {
+        background-color: #212529;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 25px;
+        font-weight: 500;
+        transition: background-color 0.2s;
+    }
+
+    .btn-search:hover {
+        background-color: #495057;
+        color: #fff;
+    }
+
+    /* Información institucional */
+    .institutional-note {
+        margin-top: 25px;
+        padding: 14px 16px;
+        background: #f8f9fa;
+        border-left: 4px solid #6c757d;
+        border-radius: 4px;
+        color: #6c757d;
+        font-size: 0.85rem;
+    }
+
+    .institutional-note i {
+        margin-right: 7px;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .form-container {
+            padding: 35px 12px;
+        }
+
+        .search-body {
+            padding: 25px 20px;
+        }
+
+        .search-header {
+            padding: 25px 18px;
+        }
+
+        .search-footer {
+            padding: 18px 20px;
+        }
+
+        .btn-search {
+            width: 100%;
+        }
+    }
 </style>
 
-<div class="container d-flex justify-content-center" style="margin-top: 60px;">
-    <div class="card mb-3 text-center" style="max-width: 900px;">
-        <form method="post">
-        <div class="card-header text-bg-dark ">
-            <img src="{% static 'images/logo-ujed.2025.png' %}" class="card-img-top" alt="..."  style="width: 120px;">    
+
+<div class="container-fluid form-container">
+
+    <div class="search-card">
+
+        <!-- Encabezado institucional -->
+        <div class="search-header">
+
+            <img src="{% static 'images/logo-ujed.2025.png' %}"
+                 alt="Logotipo de la Universidad Juárez del Estado de Durango">
+
+            <h4>
+                Consulta de autenticidad de folios
+            </h4>
+
+            <p>
+                Universidad Juárez del Estado de Durango
+            </p>
+
         </div>
-        <div class="card-body">
-                {% csrf_token %}
+
+
+        <!-- Formulario -->
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="search-body">
+
+                <h6 class="section-title">
+                    <i class="bi bi-search me-2"></i>
+                    Búsqueda de información
+                </h6>
+
+                <p class="section-description">
+                    Introduzca el folio que desea consultar para verificar
+                    la información correspondiente.
+                </p>
+
                 {{ form.as_p }}
+
+                <div class="institutional-note">
+                    <i class="bi bi-info-circle"></i>
+                    Verifique que el folio ingresado sea correcto antes
+                    de realizar la consulta.
+                </div>
+
             </div>
-            <div class="card-footer">
-                <button type="submit" class="btn">Buscar</button>
+
+
+            <!-- Botón de búsqueda -->
+            <div class="search-footer">
+
+                <button type="submit" class="btn btn-search">
+                    <i class="bi bi-search me-2"></i>
+                    Buscar folio
+                </button>
+
             </div>
+
         </form>
+
     </div>
+
 </div>
 
-{% include 'layouts/footer.html' %}
 
+{% include 'layouts/footer.html' %}
 
 {% endblock %}

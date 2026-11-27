@@ -48,7 +48,11 @@ def procesar_excel(sender, instance, created, **kwargs):
             productos = []
             for _, row in df.iterrows():
                 productos.append(Producto(
-                    folio=row['folio'],
+                    folio=(
+                        str(row['folio']).strip()
+                        if pd.notna(row['folio']) and str(row['folio']).strip()
+                        else None
+                    ),
                     nombre=row['nombre'],
                     figura=row['figura'],                    
                     actividad=row['actividad'],

@@ -1,44 +1,230 @@
+
 {% extends "layouts/main.html" %}
 {% load static %}
 {% block content %}
 
 <style>
+    /* Fondo gris claro */
     body {
-      background-image: url("{% static 'images/school.png' %}");
-      background-size: cover;  /* Ajusta la imagen al tamaño de la pantalla */
-              background-position: center; /* Centra la imagen */
-              background-repeat: no-repeat; /* No repetir la imagen */
-              background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
-              min-height: 100vh; /* Asegura que cubra toda la pantalla */
-              margin: 0; /* Elimina márgenes */
-          }
+        background-color: #f1f3f5;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .form-container {
+        padding: 65px 15px;
+    }
+
+    .form-card {
+        max-width: 900px;
+        margin: 0 auto;
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-header {
+        background: #212529;
+        color: #fff;
+        padding: 22px 30px;
+        text-align: center;
+    }
+
+    .form-header h4 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .form-body {
+        padding: 30px;
+    }
+
+    .form-section {
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #343a40;
+        border-bottom: 1px solid #dee2e6;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 7px;
+        color: #343a40;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background-color: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #495057;
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.15);
+    }
+
+    .field-error {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .required-mark {
+        color: #dc3545;
+    }
+
+    .form-footer {
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .form-footer .btn {
+        min-width: 130px;
+        padding: 9px 18px;
+    }
+
+    @media (max-width: 576px) {
+        .form-container {
+            padding: 35px 12px;
+        }
+
+        .form-body {
+            padding: 22px 18px;
+        }
+
+        .form-header {
+            padding: 20px;
+        }
+
+        .form-footer {
+            padding: 18px;
+            flex-direction: column;
+        }
+
+        .form-footer .btn {
+            width: 100%;
+        }
+    }
 </style>
 
-<div class="container d-flex justify-content-center" style="margin-top: 50px;">
-    <div class="card mb-3 text-center" style="max-width: 900px;">
-        <div class="card-body">
-            <h2 class="card-title">
-                <i class="bi bi-pencil-fill"></i>
-                Editar Participante
-            </h2>
-            <form method="post" id="editar-parse-form">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <div class="d-grid gap-2">
-                    <!-- Botón modificado para SweetAlert -->
-                    <button class="btn" type="button" onclick="confirmarGuardar()" style="background-color: #212529; color: #fff;">
-                        <i class="bi bi-save"> Guardar</i>
-                    </button>
-                </div>     
-            </form>
-            <br>
-            <div class="d-grid gap-2" style="margin-top: auto">
-                <!-- Enlace modificado para SweetAlert -->
-                <a class="btn btn-secondary" href="#" onclick="confirmarCancelacion()">
-                    <i class="bi bi-x-square"> Cancelar</i>
-                </a>
-            </div>
+<div class="container-fluid form-container">
+    <div class="form-card">
+
+        <!-- Encabezado -->
+        <div class="form-header">
+            <h4>
+                <i class="bi bi-pencil-square me-2"></i>
+                Editar participante
+            </h4>
         </div>
+
+        <!-- Formulario -->
+        <form method="post" id="editar-parse-form" novalidate>
+            {% csrf_token %}
+
+            <div class="form-body">
+
+                <!-- Errores generales -->
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Información del participante -->
+                <div class="form-section">
+
+                    <h6 class="section-title">
+                        <i class="bi bi-person-lines-fill me-2"></i>
+                        Información del participante
+                    </h6>
+
+                    <div class="row">
+
+                        {% for field in form %}
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+                                            <span class="required-mark">*</span>
+                                        {% endif %}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% if field.help_text %}
+                                        <small class="text-muted">
+                                            {{ field.help_text }}
+                                        </small>
+                                    {% endif %}
+
+                                    {% for error in field.errors %}
+                                        <span class="field-error">
+                                            {{ error }}
+                                        </span>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botones -->
+            <div class="form-footer">
+
+                <a href="#"
+                   class="btn btn-secondary"
+                   onclick="confirmarCancelacion(); return false;">
+
+                    <i class="bi bi-x-square me-1"></i>
+                    Cancelar
+                </a>
+
+                <button class="btn btn-dark"
+                        type="button"
+                        onclick="confirmarGuardar()">
+
+                    <i class="bi bi-save me-1"></i>
+                    Guardar cambios
+                </button>
+
+            </div>
+        </form>
     </div>
 </div>
 
@@ -46,51 +232,86 @@
 
 
 <script>
-        // Función para guardar cambios
-        function confirmarGuardar() {
-            Swal.fire({
-                title: '¿Guardar cambios?',
-                text: "¿Estás seguro de modificar este participante?",
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonColor: '#28a745',
-                cancelButtonColor: '#6c757d',
-                confirmButtonText: 'Sí, guardar',
-                cancelButtonText: 'Cancelar'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('editar-parse-form').submit(); // Envía el formulario
-                }
-            });
-        }
-        
-        // Función para cancelar edición
-        function confirmarCancelacion() {
-            Swal.fire({
-                title: '¿Descartar cambios?',
-                text: "Los cambios no guardados se perderán.",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#6c757d',
-                cancelButtonColor: '#28a745',
-                confirmButtonText: 'Sí, cancelar',
-                cancelButtonText: 'Seguir editando'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    window.location.href = "{% url 'participantes' %}"; // Redirige a la lista
-                }
-            });
-        }
-        
-        // Opcional: Alertar al cerrar la página con cambios no guardados
-        let formOriginal = document.getElementById('editar-parse-form').innerHTML;
-        
-        window.addEventListener('beforeunload', function(e) {
-            if (document.getElementById('editar-parse-form').innerHTML !== formOriginal) {
-                e.preventDefault();
-                e.returnValue = '';
+    // Obtener el formulario
+    const formulario = document.getElementById('editar-parse-form');
+
+    // Controlar si el usuario confirmó guardar o cancelar
+    let salidaConfirmada = false;
+
+    // Obtener los datos actuales del formulario
+    const obtenerDatosFormulario = () => {
+        return JSON.stringify(
+            Array.from(new FormData(formulario).entries())
+        );
+    };
+
+    // Guardar el estado original
+    const formOriginal = obtenerDatosFormulario();
+
+
+    // Confirmar guardado
+    function confirmarGuardar() {
+        Swal.fire({
+            title: '¿Guardar cambios?',
+            text: '¿Estás seguro de modificar este participante?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, guardar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                // Evitar la advertencia del navegador
+                salidaConfirmada = true;
+
+                // Enviar formulario a Django
+                formulario.submit();
             }
+
         });
+    }
+
+
+    // Confirmar cancelación
+    function confirmarCancelacion() {
+        Swal.fire({
+            title: '¿Descartar cambios?',
+            text: 'Los cambios no guardados se perderán.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#6c757d',
+            cancelButtonColor: '#28a745',
+            confirmButtonText: 'Sí, cancelar',
+            cancelButtonText: 'Seguir editando'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                salidaConfirmada = true;
+
+                window.location.href = "{% url 'participantes' %}";
+            }
+
+        });
+    }
+
+
+    // Detectar cambios no guardados
+    window.addEventListener('beforeunload', function(e) {
+
+        if (
+            !salidaConfirmada &&
+            obtenerDatosFormulario() !== formOriginal
+        ) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+
+    });
+
 </script>
 
 {% endblock %}

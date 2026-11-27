@@ -18,12 +18,12 @@
             <!-- Elementos de navegación -->
             <ul class="navbar-nav me-auto">
                 {% if user.is_authenticated %}
-                    <li class="nav-item">
+                    {% comment %} <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'eventos' %}active{% endif %}" 
                            href="{% url 'eventos' %}">
                             Eventos
                         </a>
-                    </li>
+                    </li> {% endcomment %}
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'cursos' %}active{% endif %}" 
                            href="{% url 'cursos' %}">
@@ -33,14 +33,14 @@
                     {% if user.is_staff %}
                     <li>
                         <a class="nav-link" 
-                            href="{% url 'participantes' %}">
-                            Participantes Admin
+                            href="{% url 'cursos_admin' %}">
+                            Cursos admin
                         </a>
                     </li>
                     <li>
                         <a class="nav-link" 
-                            href="{% url 'cursos_admin' %}">
-                            Cursos Admin
+                            href="{% url 'participantes' %}">
+                            Folios
                         </a>
                     </li>
                     {% endif %} 

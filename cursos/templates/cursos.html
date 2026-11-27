@@ -1,299 +1,540 @@
+
 {% extends "layouts/main.html" %}
 {% load static %}
 {% block content %}
 
 <style>
     body {
-        background-image: url("{% static 'images/bg_4.jpg' %}");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
+        background: #f1f3f5;
         min-height: 100vh;
         margin: 0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    /* Overlay oscuro sutil para resaltar las tarjetas */
-    body::before {
-        content: "";
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(0,0,0,0.5);
-        z-index: -1;
+    /* Encabezado */
+    .courses-container {
+        padding-top: 65px;
+        padding-bottom: 60px;
     }
-    
-    /* Título principal */
-    .page-title {
-        color: #ffffff;
-        font-weight: 700;
-        text-shadow: 0 4px 10px rgba(0,0,0,0.5);
-        letter-spacing: 1px;
-    } 
 
-    /* === ESTILOS DE LA NUEVA BARRA DE BÚSQUEDA === */
+    .page-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .page-title {
+        color: #212529;
+        font-weight: 700;
+        letter-spacing: .3px;
+        margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+        color: #6c757d;
+        font-size: 1.05rem;
+    }
+
+    .title-line {
+        width: 65px;
+        height: 4px;
+        background: #a51c30;
+        border-radius: 5px;
+        margin: 18px auto;
+    }
+
+    /* Buscador */
     .search-container {
         max-width: 650px;
-        margin: 0 auto 30px auto;
+        margin: 0 auto;
     }
 
-    .search-glass {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        border-radius: 50px;
-        padding: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        transition: all 0.3s ease;
+    .search-box {
         display: flex;
         align-items: center;
-    }
-
-    .search-glass:focus-within {
-        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-        transform: translateY(-2px);
         background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 6px 8px 6px 18px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        transition: .25s ease;
     }
 
-    .search-icon-input {
+    .search-box:focus-within {
+        border-color: #a51c30;
+        box-shadow: 0 0 0 3px rgba(165,28,48,.10);
+    }
+
+    .search-icon {
         color: #6c757d;
-        font-size: 1.2rem;
-        padding-left: 20px;
+        font-size: 1.15rem;
     }
 
     .search-input {
-        background: transparent;
         border: none;
         box-shadow: none !important;
-        padding: 15px 15px;
-        font-size: 1.05rem;
-        color: #212529;
+        background: transparent;
+        padding: 12px;
         width: 100%;
+        color: #212529;
     }
 
-    .search-input::placeholder {
-        color: #adb5bd;
+    .search-input:focus {
+        outline: none;
     }
 
     .search-btn {
-        background: linear-gradient(to right, #951823, #eb0002);
-        color: white;
-        border-radius: 40px !important;
-        padding: 12px 35px;
-        font-weight: 600;
+        background: #212529;
+        color: #ffffff;
         border: none;
-        transition: all 0.3s ease;
-        white-space: nowrap;
+        border-radius: 7px;
+        padding: 11px 25px;
+        font-weight: 600;
+        transition: .25s ease;
     }
 
     .search-btn:hover {
-        transform: scale(1.03);
-        box-shadow: 0 5px 15px rgba(235, 0, 2, 0.4);
-        color: white;
+        background: #a51c30;
+        color: #ffffff;
     }
-    /* ============================================= */
-    
-    /* Tarjetas estilo Cristal con el diseño institucional */
+
+    /* Resultados */
+    .results-heading {
+        color: #343a40;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .results-heading span {
+        color: #a51c30;
+    }
+
+    .clear-search {
+        color: #495057;
+        border-color: #ced4da;
+        border-radius: 7px;
+    }
+
+    .clear-search:hover {
+        background: #212529;
+        color: #ffffff;
+    }
+
+    /* Tarjetas */
     .card-custom {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        border-radius: 15px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        height: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e5e9;
+        border-radius: 12px;
         overflow: hidden;
+        height: 100%;
         display: flex;
         flex-direction: column;
+        box-shadow: 0 4px 15px rgba(0,0,0,.055);
+        transition: transform .25s ease, box-shadow .25s ease;
     }
-    
+
     .card-custom:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.11);
     }
-    
-    /* Cabecera Roja Institucional */
+
     .card-header-red {
-        background: linear-gradient(to right, #951823, #eb0002);
-        color: white;
-        padding: 20px 15px;
-        border-bottom: none;
+        background: #212529;
+        color: #ffffff;
+        padding: 23px 18px;
+        min-height: 95px;
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 80px;
+        text-align: center;
+        border-bottom: 4px solid #a51c30;
     }
-    
+
+    .card-header-red h4 {
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.45;
+        margin: 0;
+    }
+
     .card-body {
-        padding: 25px 20px;
+        padding: 25px 22px;
         flex-grow: 1;
-        display: flex; 
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
     }
-    
+
+    .teacher-heading {
+        color: #6c757d;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .8px;
+        margin-bottom: 15px;
+    }
+
     .teacher-list {
         list-style: none;
         padding: 0;
         margin: 0;
         width: 100%;
-        text-align: center;
     }
-    
+
     .teacher-item {
-        padding: 6px 0;
-        font-weight: 500;
-        color: #495057;
+        color: #343a40;
+        font-size: .94rem;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f1f2;
     }
-    
+
+    .teacher-item:last-child {
+        border-bottom: none;
+    }
+
     .teacher-icon {
+        color: #a51c30;
         margin-right: 8px;
-        color: #a87f3f;
     }
-    
+
+    /* Footer de tarjeta */
     .card-footer-custom {
-        background-color: rgba(248, 249, 250, 0.9);
-        border-top: 1px solid rgba(0,0,0,0.05);
-        padding: 15px;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        padding: 17px 15px;
         text-align: center;
-        font-size: 0.95rem;
     }
-    
-    .cupo-agotado {
-        color: #dc3545;
-        font-weight: 700;
-    }
-    
+
     .disponible {
         color: #198754;
         font-weight: 600;
+        font-size: .9rem;
+        margin: 0;
     }
-    
-    .cursos-container {
-        margin-top: 10px;
-        margin-bottom: 60px;
+
+    .cupo-agotado {
+        color: #dc3545;
+        font-weight: 700;
+        font-size: .9rem;
+        margin: 0;
+    }
+
+    .curso-inactivo {
+        color: #6c757d;
+        font-weight: 700;
+        font-size: .9rem;
+        margin: 0;
+    }
+
+    .course-action {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        color: #495057;
+        font-size: .82rem;
+        font-weight: 600;
+        padding: 12px 18px;
+        border-top: 1px solid #e9ecef;
+        background: #ffffff;
+    }
+
+    .card-custom:hover .course-action {
+        color: #a51c30;
+    }
+
+    /* Sin resultados */
+    .empty-card {
+        background: #ffffff;
+        border: 1px solid #e2e5e9;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        padding: 45px 25px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .empty-icon {
+        font-size: 3.5rem;
+        color: #adb5bd;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .courses-container {
+            padding-top: 40px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .search-box {
+            padding-left: 12px;
+        }
+
+        .search-btn {
+            padding: 10px 15px;
+        }
+
+        .card-header-red {
+            min-height: 75px;
+        }
     }
 </style>
 
-<div class="container" style="margin-top: 80px;">
-    <div class="row justify-content-center">
-        <div class="col-12 text-center mb-4">
-            <h1 class="page-title display-5"><i class="bi bi-journal-bookmark-fill me-2"></i>Catálogo de Cursos</h1>
-            <p class="text-light opacity-75 fs-5 mb-4">Descubre nuestra oferta académica y asegura tu lugar.</p>
-            
-            <div class="search-container">
-                <form method="GET" action="">
-                    <div class="search-glass">
-                        <i class="bi bi-search search-icon-input"></i>
-                        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control search-input" placeholder="Buscar por nombre, tema o palabra clave..." autocomplete="off">
-                        <button type="submit" class="btn search-btn">
-                            Buscar
-                        </button>
-                    </div>
-                </form>
-            </div>
-            </div>
-    </div>
-</div>
 
-<div class="container cursos-container">
-    
+<div class="container courses-container">
+
+    <!-- Encabezado -->
+    <div class="page-header">
+
+        <h1 class="page-title">
+            <i class="bi bi-journal-bookmark-fill me-2"></i>
+            Catálogo de Cursos
+        </h1>
+
+        <div class="title-line"></div>
+
+        <p class="page-subtitle">
+            Universidad Juárez del Estado de Durango
+            <br>
+            {% comment %} <span class="small">Oferta académica y formación continua</span> {% endcomment %}
+        </p>
+
+        <!-- Buscador -->
+        <div class="search-container">
+
+            <form method="GET" action="">
+                <div class="search-box">
+
+                    <i class="bi bi-search search-icon"></i>
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ request.GET.q }}"
+                        class="form-control search-input"
+                        placeholder="Buscar por nombre, tema o palabra clave..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" class="btn search-btn">
+                        Buscar
+                    </button>
+
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Resultados de búsqueda -->
     {% if request.GET.q %}
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h5 class="text-white mb-0">Resultados para: <span class="fw-bold text-warning">"{{ request.GET.q }}"</span></h5>
-        <a href="?" class="btn btn-outline-light btn-sm rounded-pill"><i class="bi bi-x-circle me-1"></i> Limpiar búsqueda</a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+        <h5 class="results-heading mb-0">
+            Resultados para:
+            <span>"{{ request.GET.q }}"</span>
+        </h5>
+
+        <a href="?" class="btn btn-outline-secondary btn-sm clear-search">
+            <i class="bi bi-x-circle me-1"></i>
+            Limpiar búsqueda
+        </a>
+
     </div>
     {% endif %}
 
+
+    <!-- Tarjetas de cursos -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        
+
         {% for curso in cursos %}
+
         <div class="col">
-            <a href="{% url 'curso_detail' pk=curso.pk %}" class="text-decoration-none">
+
+            <a href="{% url 'curso_detail' pk=curso.pk %}"
+               class="text-decoration-none">
+
                 <div class="card-custom">
-                    
-                    <div class="card-header-red text-center">
-                        <h4 class="mb-0 fw-bold fs-5">{{ curso.nombre }}</h4>
+
+                    <!-- Nombre del curso -->
+                    <div class="card-header-red">
+                        <h4>{{ curso.nombre|upper }}</h4>
                     </div>
-                    
+
+
+                    <!-- Ponentes -->
                     <div class="card-body">
-                        <div class="w-100 text-center">
-                            <h6 class="text-muted text-uppercase letter-spacing-1 mb-3 fs-7 fw-bold">
-                                <i class="bi bi-person-video3 me-2"></i>Ponente(s):
+
+                        <div class="w-100">
+
+                            <h6 class="teacher-heading text-uppercase">
+                                <i class="bi bi-person-video3 me-2"></i>
+                                Ponente(s)
                             </h6>
+
                             <ul class="teacher-list">
+
                                 {% for maestro in curso.maestros.all %}
-                                    <li class="teacher-item">
-                                        <i class="bi bi-person-check-fill teacher-icon"></i> {{ maestro.nombre }}
-                                    </li>
+
+                                <li class="teacher-item">
+                                    <i class="bi bi-person-check-fill teacher-icon"></i>
+                                    {{ maestro.nombre|upper }}
+                                </li>
+
                                 {% empty %}
-                                    <li class="text-muted fst-italic small">Ponente por confirmar</li>
+
+                                <li class="text-muted fst-italic small">
+                                    Ponente por confirmar
+                                </li>
+
                                 {% endfor %}
+
                             </ul>
+
                         </div>
+
                     </div>
-                    
+
+
+                    <!-- Disponibilidad / Estado -->
                     <div class="card-footer-custom">
-                        {% if curso.cupos_disponibles == 0 %}
-                            <p class="mb-0 cupo-agotado">
-                                <i class="bi bi-x-circle-fill me-1"></i> CUPO AGOTADO
+
+                        {% if curso.status == 'Activo' or curso.status == 'activo' or curso.status == True %}
+
+                            {% if curso.cupos_disponibles == 0 %}
+
+                                <p class="cupo-agotado">
+                                    <i class="bi bi-x-circle-fill me-1"></i>
+                                    CUPO AGOTADO
+                                </p>
+
+                            {% else %}
+
+                                <p class="disponible">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    Disponibilidad:
+                                    {{ curso.cupos_disponibles }}
+                                    de
+                                    {{ curso.cupo }}
+                                </p>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <p class="curso-inactivo">
+                                <i class="bi bi-slash-circle-fill me-1"></i>
+                                CURSO INACTIVO
                             </p>
-                        {% else %}    
-                            <p class="mb-0 disponible">
-                                <i class="bi bi-check-circle-fill me-1"></i> 
-                                Disponibilidad: {{ curso.cupos_disponibles }} de {{ curso.cupo }}
-                            </p>
-                        {% endif %}    
+
+                        {% endif %}
+
                     </div>
-                    
+
+
+                    <!-- Acción -->
+                    <div class="course-action">
+                        Consultar curso
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+
                 </div>
+
             </a>
+
         </div>
+
+
         {% empty %}
-        <div class="col-12 text-center py-5">
-            <div class="card-custom p-5 mx-auto" style="max-width: 600px;">
+
+        <!-- Sin resultados -->
+        <div class="col-12 text-center py-4">
+
+            <div class="empty-card">
+
                 {% if request.GET.q %}
-                    <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
-                    <h3 class="mt-3 fw-bold text-dark">No se encontraron cursos</h3>
-                    <p class="text-muted mb-4">No hay resultados que coincidan con la búsqueda "{{ request.GET.q }}". Intenta con otras palabras.</p>
-                    <a href="?" class="btn btn-outline-dark"><i class="bi bi-arrow-repeat me-2"></i>Ver todos los cursos</a>
+
+                    <i class="bi bi-search empty-icon"></i>
+
+                    <h3 class="mt-3 fw-bold text-dark">
+                        No se encontraron cursos
+                    </h3>
+
+                    <p class="text-muted mb-4">
+                        No hay resultados que coincidan con la búsqueda
+                        "{{ request.GET.q }}".
+                        Intenta con otras palabras.
+                    </p>
+
+                    <a href="?" class="btn btn-outline-dark">
+                        <i class="bi bi-arrow-repeat me-2"></i>
+                        Ver todos los cursos
+                    </a>
+
                 {% else %}
-                    <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
-                    <h3 class="mt-3 fw-bold text-dark">No hay cursos disponibles</h3>
-                    <p class="text-muted mb-0">Por el momento no tenemos cursos abiertos para inscripción. Vuelve a revisar pronto.</p>
+
+                    <i class="bi bi-calendar-x empty-icon"></i>
+
+                    <h3 class="mt-3 fw-bold text-dark">
+                        No hay cursos disponibles
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Por el momento no tenemos cursos abiertos para inscripción.
+                        Vuelve a revisar pronto.
+                    </p>
+
                 {% endif %}
+
             </div>
+
         </div>
+
         {% endfor %}
-        
-    </div>  
+
+    </div>
+
 </div>
 
+
+<!-- Alerta para completar perfil -->
 {% if mostrar_alerta %}
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
     document.addEventListener("DOMContentLoaded", function() {
-      Swal.fire({
-        title: "¡Completa tu perfil!",
-        text: "Para inscribirte a nuestros cursos es necesario que completes los datos de tu perfil. ¿Deseas hacerlo ahora?",
-        icon: "info",
-        showCancelButton: true,
-        confirmButtonColor: '#212529',
-        cancelButtonColor: '#6c757d',
-        confirmButtonText: '<i class="bi bi-person-lines-fill me-1"></i> Sí, ir al perfil',
-        cancelButtonText: "Más tarde",
-        reverseButtons: true
-      }).then((result) => {
-        if (result.isConfirmed) {
-          window.location.href = "{% url 'perfil' %}";
-        } else if (result.dismiss === Swal.DismissReason.cancel) {
-          fetch("{% url 'desactivar_alerta' %}");
-        }
-      });
+
+        Swal.fire({
+            title: "¡Completa tu perfil!",
+            text: "Para inscribirte a nuestros cursos es necesario que completes los datos de tu perfil. ¿Deseas hacerlo ahora?",
+            icon: "info",
+            showCancelButton: true,
+            confirmButtonColor: '#212529',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="bi bi-person-lines-fill me-1"></i> Sí, ir al perfil',
+            cancelButtonText: "Más tarde",
+            reverseButtons: true
+
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                window.location.href = "{% url 'perfil' %}";
+
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+
+                fetch("{% url 'desactivar_alerta' %}");
+
+            }
+
+        });
+
     });
-  </script>
+</script>
+
 {% endif %}
+
 
 {% include 'layouts/footer.html' %}
 

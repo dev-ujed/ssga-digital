@@ -1,0 +1,252 @@
+
+{% extends "layouts/main.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f1f3f5;
+    }
+
+    .welcome-container {
+        max-width: 1200px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    /* Encabezado */
+    .welcome-header {
+        background: linear-gradient(120deg, #212529, #343a40);
+        border-radius: 16px;
+        padding: 45px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,.10);
+    }
+
+    .welcome-header::after {
+        content: "\F4DA";
+        font-family: "bootstrap-icons";
+        position: absolute;
+        right: 35px;
+        bottom: -45px;
+        font-size: 190px;
+        color: rgba(255,255,255,.06);
+    }
+
+    .welcome-label {
+        display: inline-block;
+        background: rgba(165,28,48,.95);
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .welcome-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .welcome-header p {
+        color: #dee2e6;
+        font-size: 15px;
+        max-width: 650px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* Sección de módulos */
+    .section-title {
+        font-size: 21px;
+        font-weight: 700;
+        color: #212529;
+        margin: 40px 0 20px;
+    }
+
+    .module-card {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 13px;
+        padding: 25px;
+        height: 100%;
+        transition: all .25s ease;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+        box-shadow: 0 3px 12px rgba(0,0,0,.035);
+    }
+
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 9px 24px rgba(0,0,0,.09);
+        border-color: #a51c30;
+        color: inherit;
+    }
+
+    .module-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f9e9ec;
+        color: #a51c30;
+        border-radius: 12px;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .module-card h5 {
+        font-weight: 700;
+        color: #212529;
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .module-card p {
+        font-size: 13px;
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .module-link {
+        color: #a51c30;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .module-link i {
+        transition: transform .2s;
+        display: inline-block;
+    }
+
+    .module-card:hover .module-link i {
+        transform: translateX(5px);
+    }
+
+    /* Pie */
+    .welcome-footer {
+        margin-top: 40px;
+        padding: 20px 0;
+        border-top: 1px solid #dee2e6;
+        text-align: center;
+        color: #868e96;
+        font-size: 12px;
+    }
+
+    @media(max-width: 768px) {
+        .welcome-header {
+            padding: 30px 24px;
+        }
+
+        .welcome-header h1 {
+            font-size: 25px;
+        }
+
+        .welcome-header::after {
+            font-size: 120px;
+            right: 10px;
+        }
+
+        .welcome-container {
+            margin-top: 20px;
+        }
+    }
+</style>
+
+<div class="welcome-container">
+
+    {% comment %} <!-- Encabezado -->
+    <section class="welcome-header">
+
+        <span class="welcome-label">
+            <i class="bi bi-grid-1x2-fill me-2"></i>
+            PLATAFORMA INSTITUCIONAL
+        </span>
+
+        <h1>
+            ¡Bienvenido{% if user.first_name %}, {{ user.first_name }}{% endif %}!
+        </h1>
+
+        <p>
+            Te damos la bienvenida a la Plataforma de Gestión Académica.
+            Desde este espacio podrás acceder a las herramientas y módulos
+            destinados a facilitar la administración, consulta y seguimiento
+            de las actividades académicas.
+        </p>
+
+    </section> {% endcomment %}
+
+    <!-- Módulos -->
+    <h4 class="section-title">
+        <i class="bi bi-grid me-2" style="color:#a51c30;"></i>
+        Accesos principales
+    </h4>
+
+    <div class="row g-4">
+
+        <!-- Cursos -->
+        <div class="col-md-6 col-lg-4">
+            <a href="{% url 'cursos_admin' %}" class="module-card">
+
+                <div class="module-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+
+                <h5>Gestión de cursos</h5>
+
+                <p>
+                    Consulta la oferta académica, los cursos disponibles
+                    y la información relacionada con las capacitaciones.
+                </p>
+
+                <span class="module-link">
+                    Acceder <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+        </div>
+
+
+                <!-- Cursos -->
+        <div class="col-md-6 col-lg-4">
+            <a href="{% url 'participantes' %}" class="module-card">
+
+                <div class="module-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+
+                <h5>Gestion de folios</h5>
+
+                <p>
+                    Accede a las herramientas de consulta y seguimiento
+                    de folios y registros institucionales.
+                </p>
+
+                <span class="module-link">
+                    Acceder <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+        </div>
+
+
+    </div>
+
+    <!-- Pie -->
+    <div class="welcome-footer">
+        Plataforma de Gestión Académica
+        <br>
+        Sistema de apoyo a la administración y seguimiento académico.
+    </div>
+
+</div>
+
+{% endblock %}
